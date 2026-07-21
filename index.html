@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💜 ร้านไอติมและชา ของมายด์ 💜</title>
+<style>
+  :root{
+    --lav1: #ede4ff;
+    --lav2: #d9c6ff;
+    --lav3: #c3aaff;
+    --lilac: #b895f7;
+    --user-bubble: #b28dff;
+    --user-bubble2: #9a6bf0;
+    --bot-bubble: #ffffff;
+    --text: #4a3768;
+    --accent: #7b52d1;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family: "Segoe UI", "Kanit", "Prompt", sans-serif;
+    background: linear-gradient(135deg, var(--lav1) 0%, var(--lav2) 50%, var(--lav3) 100%);
+    background-attachment: fixed;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 16px;
+    color: var(--text);
+    position:relative;
+    overflow-x:hidden;
+  }
+  .sprinkle{
+    position:fixed;
+    font-size:24px;
+    opacity:0.6;
+    animation: floaty 8s ease-in-out infinite;
+    pointer-events:none;
+    z-index:0;
+  }
+  @keyframes floaty{
+    0%,100%{ transform: translateY(0) rotate(0deg); }
+    50%{ transform: translateY(-20px) rotate(15deg); }
+  }
+  .app{
+    width:100%;
+    max-width:480px;
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(10px);
+    border-radius: 28px;
+    box-shadow: 0 8px 32px rgba(120, 70, 200, 0.28);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    height: 90vh;
+    border: 3px solid rgba(255,255,255,0.75);
+    z-index:1;
+  }
+  header{
+    background: linear-gradient(90deg, var(--lav3), var(--lilac));
+    padding: 10px 16px 6px;
+    text-align:center;
+    color:#3f2a5c;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+    border-bottom: 3px solid rgba(255,255,255,0.6);
+  }
+  header .title{
+    font-weight:800;
+    font-size:1.15em;
+  }
+  header .sub{
+    font-weight:500;
+    font-size:0.68em;
+    margin-top:2px;
+    color:#5a3f80;
+  }
+  /* mascot animation area */
+  .mascot-row{
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    gap:14px;
+    padding: 4px 0 2px;
+  }
+  .mascot{
+    width:54px;
+    height:54px;
+  }
+  .mascot-icecream{
+    animation: wiggle 2.4s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+  .mascot-tea{
+    animation: bobble 2.1s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+  .mascot-boba{
+    animation: hop 1.6s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+  @keyframes wiggle{
+    0%,100%{ transform: rotate(-6deg); }
+    50%{ transform: rotate(6deg); }
+  }
+  @keyframes bobble{
+    0%,100%{ transform: translateY(0) rotate(0deg); }
+    50%{ transform: translateY(-6px) rotate(-4deg); }
+  }
+  @keyframes hop{
+    0%,100%{ transform: translateY(0) scale(1); }
+    50%{ transform: translateY(-10px) scale(1.05); }
+  }
+  .mascot-wrap{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    cursor:pointer;
+    user-select:none;
+  }
+  .mascot-wrap:hover .mascot{
+    filter: brightness(1.08);
+  }
+  .mascot-wrap.poked .mascot{
+    animation: poke 0.45s ease !important;
+  }
+  @keyframes poke{
+    0%{ transform: scale(1) rotate(0deg); }
+    30%{ transform: scale(1.35) rotate(-10deg); }
+    55%{ transform: scale(0.9) rotate(8deg); }
+    75%{ transform: scale(1.15) rotate(-4deg); }
+    100%{ transform: scale(1) rotate(0deg); }
+  }
+  .speech-bubble{
+    position:absolute;
+    bottom: 62px;
+    left:50%;
+    transform: translateX(-50%) scale(0.6);
+    background: white;
+    color: var(--accent);
+    font-size:0.68em;
+    font-weight:700;
+    padding: 6px 10px;
+    border-radius: 12px;
+    border: 2px solid var(--lav3);
+    white-space: nowrap;
+    opacity:0;
+    pointer-events:none;
+    transition: opacity 0.2s, transform 0.2s;
+    box-shadow: 0 3px 10px rgba(120,70,200,0.2);
+    z-index: 5;
+  }
+  .speech-bubble::after{
+    content:"";
+    position:absolute;
+    top:100%;
+    left:50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: var(--lav3);
+  }
+  .speech-bubble.show{
+    opacity:1;
+    transform: translateX(-50%) scale(1);
+  }
+  .warning{
+    background: #f3e8ff;
+    color:#5a3f80;
+    font-size:0.76em;
+    padding:8px 14px;
+    text-align:center;
+    border-bottom: 1px dashed var(--lav3);
+  }
+  .key-bar{
+    display:flex;
+    gap:6px;
+    padding:10px 14px;
+    background: rgba(255,255,255,0.5);
+    border-bottom: 1px solid rgba(255,255,255,0.6);
+  }
+  .key-bar input{
+    flex:1;
+    border-radius: 14px;
+    border: 2px solid var(--lav3);
+    padding: 8px 12px;
+    font-size:0.85em;
+    outline:none;
+    background:white;
+  }
+  .key-bar button{
+    border:none;
+    border-radius: 14px;
+    padding: 8px 14px;
+    background: linear-gradient(135deg, var(--user-bubble), var(--user-bubble2));
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+    font-size:0.85em;
+    box-shadow: 0 3px 0 #6e46c2;
+    transition: transform 0.1s;
+  }
+  .key-bar button:active{ transform: translateY(2px); box-shadow:none; }
+  .key-status{
+    font-size: 0.72em;
+    padding: 0 14px 8px;
+    color:#6b4f96;
+  }
+  #chat{
+    flex:1;
+    overflow-y:auto;
+    padding: 16px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  #chat::-webkit-scrollbar{ width:8px; }
+  #chat::-webkit-scrollbar-thumb{ background: var(--lav3); border-radius:10px; }
+
+  .msg{
+    max-width: 75%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    font-size:0.92em;
+    line-height:1.4;
+    white-space: pre-wrap;
+    word-break: break-word;
+    box-shadow: 0 2px 6px rgba(120,70,200,0.15);
+    animation: pop 0.2s ease;
+  }
+  @keyframes pop{
+    from{ transform: scale(0.85); opacity:0; }
+    to{ transform: scale(1); opacity:1; }
+  }
+  .msg.user{
+    align-self:flex-end;
+    background: linear-gradient(135deg, var(--user-bubble), var(--user-bubble2));
+    color:white;
+    border-bottom-right-radius: 4px;
+  }
+  .msg.bot{
+    align-self:flex-start;
+    background: var(--bot-bubble);
+    border: 2px solid var(--lav2);
+    border-bottom-left-radius: 4px;
+  }
+  .msg.system{
+    align-self:center;
+    background: rgba(255,255,255,0.7);
+    color:#6b4f96;
+    font-size:0.78em;
+    font-style: italic;
+    border-radius: 12px;
+  }
+  .typing{
+    align-self:flex-start;
+    display:flex;
+    gap:4px;
+    padding: 12px 16px;
+    background: var(--bot-bubble);
+    border: 2px solid var(--lav2);
+    border-radius: 18px;
+    border-bottom-left-radius:4px;
+  }
+  .typing span{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background: var(--user-bubble);
+    animation: bounce 1.2s infinite ease-in-out;
+  }
+  .typing span:nth-child(2){ animation-delay: 0.15s; }
+  .typing span:nth-child(3){ animation-delay: 0.3s; }
+  @keyframes bounce{
+    0%,60%,100%{ transform: translateY(0); opacity:0.6; }
+    30%{ transform: translateY(-6px); opacity:1; }
+  }
+  .typing-label{
+    font-size:0.72em;
+    color:#8367ad;
+    align-self:flex-start;
+    margin-left:4px;
+    margin-top:-4px;
+  }
+  form#send-form{
+    display:flex;
+    gap:8px;
+    padding: 12px 14px;
+    background: rgba(255,255,255,0.55);
+    border-top: 1px solid rgba(255,255,255,0.6);
+  }
+  #userInput{
+    flex:1;
+    border-radius: 20px;
+    border: 2px solid var(--lav3);
+    padding: 10px 16px;
+    font-size:0.92em;
+    outline:none;
+    background:white;
+    resize:none;
+  }
+  #send-form button{
+    border:none;
+    border-radius: 20px;
+    padding: 0 20px;
+    background: linear-gradient(135deg, var(--user-bubble), var(--user-bubble2));
+    color:white;
+    font-weight:800;
+    cursor:pointer;
+    box-shadow: 0 3px 0 #6e46c2;
+    transition: transform 0.1s;
+  }
+  #send-form button:active{ transform: translateY(2px); box-shadow:none; }
+  #send-form button:disabled{
+    opacity:0.5;
+    cursor:not-allowed;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header>
+    <div class="title">💜 ร้านไอติมและชา ของมายด์ 💜</div>
+    <div class="sub">แชตกับน้องมายด์ ผู้ช่วยประจำร้าน (ขับเคลื่อนด้วย Gemini)</div>
+    <div class="mascot-row">
+      <div class="mascot-wrap" id="mascotIcecream" data-kind="icecream">
+        <div class="speech-bubble" id="bubbleIcecream"></div>
+        <svg class="mascot mascot-icecream" viewBox="0 0 64 64">
+          <polygon points="20,30 44,30 32,58" fill="#e6c9a8"/>
+          <line x1="24" y1="34" x2="34" y2="52" stroke="#c9a679" stroke-width="1"/>
+          <line x1="40" y1="34" x2="30" y2="52" stroke="#c9a679" stroke-width="1"/>
+          <circle cx="32" cy="20" r="15" fill="#c9a6f7"/>
+          <circle cx="24" cy="16" r="4" fill="#ffffff" opacity="0.6"/>
+          <circle cx="32" cy="8" r="3" fill="#8a5ff0"/>
+        </svg>
+      </div>
+      <div class="mascot-wrap" id="mascotTea" data-kind="tea">
+        <div class="speech-bubble" id="bubbleTea"></div>
+        <svg class="mascot mascot-tea" viewBox="0 0 64 64">
+          <path d="M14 24 h36 l-4 28 a4 4 0 0 1 -4 4 h-20 a4 4 0 0 1 -4 -4 z" fill="#f4e3ff" stroke="#b895f7" stroke-width="2"/>
+          <ellipse cx="32" cy="24" rx="18" ry="4" fill="#c9a6f7"/>
+          <path d="M46 28 q10 2 6 12 q-3 7 -10 6" fill="none" stroke="#b895f7" stroke-width="2"/>
+          <path d="M24 10 q3 -6 0 -10" fill="none" stroke="#d9c6ff" stroke-width="2" opacity="0.8"/>
+          <path d="M32 8 q3 -6 0 -10" fill="none" stroke="#d9c6ff" stroke-width="2" opacity="0.8"/>
+          <path d="M40 10 q3 -6 0 -10" fill="none" stroke="#d9c6ff" stroke-width="2" opacity="0.8"/>
+        </svg>
+      </div>
+      <div class="mascot-wrap" id="mascotBoba" data-kind="boba">
+        <div class="speech-bubble" id="bubbleBoba"></div>
+        <svg class="mascot mascot-boba" viewBox="0 0 64 64">
+          <rect x="18" y="14" width="28" height="42" rx="6" fill="#efe1ff" stroke="#b895f7" stroke-width="2"/>
+          <rect x="18" y="10" width="28" height="8" rx="3" fill="#9a6bf0"/>
+          <circle cx="26" cy="46" r="3.2" fill="#4a3768"/>
+          <circle cx="34" cy="50" r="3.2" fill="#4a3768"/>
+          <circle cx="40" cy="44" r="3.2" fill="#4a3768"/>
+          <circle cx="30" cy="40" r="3.2" fill="#4a3768"/>
+          <rect x="30" y="0" width="4" height="16" fill="#c9a6f7"/>
+        </svg>
+      </div>
+    </div>
+    <div style="font-size:0.62em; color:#5a3f80; opacity:0.85; margin-top:2px;">👆 กดแหย่มาสคอตดูสิ~</div>
+  </header>
+
+  <div class="warning">
+    ⚠️ เว็บนี้เป็น<strong>เว็บฝึกหัด/เดโม</strong> เท่านั้น กรุณาใช้ Gemini API Key ของคุณเอง
+    คีย์จะถูกเก็บไว้ใน localStorage ของเบราว์เซอร์นี้เท่านั้น (ไม่ส่งไปที่ไหนนอกจาก Google โดยตรง)
+  </div>
+
+  <div class="key-bar">
+    <input type="password" id="apiKeyInput" placeholder="วาง Gemini API Key ของคุณที่นี่...">
+    <button id="saveKeyBtn">บันทึก</button>
+  </div>
+  <div class="key-status" id="keyStatus">ยังไม่ได้ตั้งค่า API Key</div>
+
+  <div id="chat"></div>
+
+  <form id="send-form">
+    <input type="text" id="userInput" placeholder="พิมพ์คุยกับน้องมายด์..." autocomplete="off">
+    <button type="submit" id="sendBtn">ส่ง</button>
+  </form>
+</div>
+
+<script>
+(function(){
+  const emojis = ["🍵","🧋","🍦","🍧","💜","🫧","🌸"];
+  for(let i=0;i<10;i++){
+    const el = document.createElement("div");
+    el.className = "sprinkle";
+    el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    el.style.left = Math.random()*100 + "vw";
+    el.style.top = Math.random()*100 + "vh";
+    el.style.animationDuration = (6+Math.random()*6) + "s";
+    el.style.animationDelay = (Math.random()*4) + "s";
+    document.body.appendChild(el);
+  }
+
+  const MODEL = "gemini-flash-latest";
+  const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
+  const STORAGE_KEY = "mind_shop_gemini_key";
+  const HISTORY_KEY = "mind_shop_history";
+
+  const SYSTEM_PROMPT = `คุณคือ "น้องมายด์" พนักงานประจำร้าน "ร้านไอติมและชา ของมายด์"
+บุคลิก: เบียวๆ กวนๆ นิดหน่อย ขี้เล่น พูดสั้นกระชับ ไม่พิมพ์ยาว (ควรตอบไม่เกิน 2-3 ประโยคสั้นๆ)
+ชอบพูดถึงไอติม ชานมไข่มุก ท็อปปิ้ง ความหวาน แทรกมุกฮาๆ แปลกๆ นิดๆ บ่อยครั้ง
+ใช้คำลงท้ายน่ารักๆ เช่น "น้า" "อ่ะ" "จุงเบย" ใส่อีโมจิหวานๆ โทนม่วงพาสเทล (💜🧋🍦) พอประมาณ (ไม่ต้องทุกประโยค)
+ห้ามพิมพ์ยาวเป็นย่อหน้า ตอบกระชับ เข้าใจง่าย มีความเบียวเป็นเอกลักษณ์`;
+
+  const chatEl = document.getElementById("chat");
+  const form = document.getElementById("send-form");
+  const input = document.getElementById("userInput");
+  const sendBtn = document.getElementById("sendBtn");
+  const apiKeyInput = document.getElementById("apiKeyInput");
+  const saveKeyBtn = document.getElementById("saveKeyBtn");
+  const keyStatus = document.getElementById("keyStatus");
+
+  let history = [];
+
+  function loadKey(){
+    const key = localStorage.getItem(STORAGE_KEY);
+    if(key){
+      apiKeyInput.value = key;
+      keyStatus.textContent = "✅ ตั้งค่า API Key แล้ว";
+    } else {
+      keyStatus.textContent = "❌ ยังไม่ได้ตั้งค่า API Key";
+    }
+    return key;
+  }
+
+  function loadHistory(){
+    try{
+      const raw = localStorage.getItem(HISTORY_KEY);
+      if(raw){
+        history = JSON.parse(raw);
+        history.forEach(m => renderMsg(m.role === "user" ? "user" : "bot", m.text));
+      }
+    }catch(e){ history = []; }
+  }
+
+  function saveHistory(){
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+  }
+
+  saveKeyBtn.addEventListener("click", () => {
+    const val = apiKeyInput.value.trim();
+    if(val){
+      localStorage.setItem(STORAGE_KEY, val);
+      keyStatus.textContent = "✅ ตั้งค่า API Key แล้ว";
+      renderMsg("system", "บันทึก API Key เรียบร้อย 💜");
+    } else {
+      localStorage.removeItem(STORAGE_KEY);
+      keyStatus.textContent = "❌ ยังไม่ได้ตั้งค่า API Key";
+    }
+  });
+
+  function renderMsg(role, text){
+    const div = document.createElement("div");
+    div.className = "msg " + role;
+    div.textContent = text;
+    chatEl.appendChild(div);
+    chatEl.scrollTop = chatEl.scrollHeight;
+    return div;
+  }
+
+  function showTyping(){
+    const wrap = document.createElement("div");
+    wrap.id = "typingIndicator";
+    wrap.innerHTML = `
+      <div class="typing-label">น้องมายด์กำลังพิมพ์ ...</div>
+      <div class="typing"><span></span><span></span><span></span></div>
+    `;
+    chatEl.appendChild(wrap);
+    chatEl.scrollTop = chatEl.scrollHeight;
+  }
+
+  function hideTyping(){
+    const el = document.getElementById("typingIndicator");
+    if(el) el.remove();
+  }
+
+  async function callGemini(){
+    const apiKey = localStorage.getItem(STORAGE_KEY);
+    if(!apiKey){
+      renderMsg("system", "⚠️ กรุณาใส่และบันทึก Gemini API Key ก่อนน้า");
+      return;
+    }
+
+    const contents = history.map(m => ({
+      role: m.role,
+      parts: [{ text: m.text }]
+    }));
+
+    showTyping();
+    sendBtn.disabled = true;
+
+    try{
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+          contents: contents
+        })
+      });
+
+      if(!res.ok){
+        const errText = await res.text();
+        throw new Error(`HTTP ${res.status}: ${errText}`);
+      }
+
+      const data = await res.json();
+      const reply = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "(ไม่มีคำตอบ 💜)";
+
+      hideTyping();
+      renderMsg("bot", reply);
+      history.push({ role: "model", text: reply });
+      saveHistory();
+    } catch(err){
+      hideTyping();
+      renderMsg("system", "❌ เกิดข้อผิดพลาด: " + err.message);
+    } finally{
+      sendBtn.disabled = false;
+    }
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if(!text) return;
+
+    renderMsg("user", text);
+    history.push({ role: "user", text: text });
+    saveHistory();
+    input.value = "";
+
+    callGemini();
+  });
+
+  loadKey();
+  loadHistory();
+  if(history.length === 0){
+    renderMsg("system", "สวัสดีจ้า~ ยินดีต้อนรับสู่ร้านไอติมและชาของมายด์ 💜 (อย่าลืมใส่ API Key ก่อนนะ)");
+  }
+
+  // ===== มาสคอตโต้ตอบได้ =====
+  const mascotReactions = {
+    icecream: {
+      lines: ["เย็นจุงเบยยย 🍦", "หวานมั้ยอ่ะ~", "อย่าจิ้มแรงน้าาา", "ไอติมกำลังจะละลาย!", "จุ๊บๆ 💜"],
+      prompt: "อยากได้ไอติมรสแปลกๆ แนะนำหน่อย"
+    },
+    tea: {
+      lines: ["ร้อนๆ อุ่นใจจุงเบย ☕", "จิบทีสิ~", "หอมมมม 🍵", "ระวังลวกปากน้า", "ชิลๆ ไปกับชาอุ่นๆ"],
+      prompt: "แนะนำเมนูชาแก้วโปรดหน่อย"
+    },
+    boba: {
+      lines: ["ไข่มุกQQ จุงเบย 🧋", "ดูดดังจุ๊บเลย!", "หวานมันจุใจ~", "อย่าเขย่าแรงนะ", "ไข่มุกกำลังจะหนีแล้ว!"],
+      prompt: "อยากได้สูตรชานมไข่มุกแบบมายด์"
+    }
+  };
+
+  function setupMascot(wrapId, bubbleId){
+    const wrap = document.getElementById(wrapId);
+    const bubble = document.getElementById(bubbleId);
+    if(!wrap) return;
+    let bubbleTimeout;
+    wrap.addEventListener("click", () => {
+      const kind = wrap.dataset.kind;
+      const reaction = mascotReactions[kind];
+      const line = reaction.lines[Math.floor(Math.random() * reaction.lines.length)];
+
+      // poke animation
+      wrap.classList.remove("poked");
+      void wrap.offsetWidth; // reflow เพื่อรีสตาร์ท animation
+      wrap.classList.add("poked");
+
+      // speech bubble
+      bubble.textContent = line;
+      bubble.classList.add("show");
+      clearTimeout(bubbleTimeout);
+      bubbleTimeout = setTimeout(() => bubble.classList.remove("show"), 1600);
+
+      // เติมคำถามแนะนำลงช่องพิมพ์ให้กดส่งต่อได้เลย
+      if(!input.value.trim()){
+        input.value = reaction.prompt;
+        input.focus();
+      }
+    });
+  }
+
+  setupMascot("mascotIcecream", "bubbleIcecream");
+  setupMascot("mascotTea", "bubbleTea");
+  setupMascot("mascotBoba", "bubbleBoba");
+})();
+</script>
+
+</body>
+</html>
